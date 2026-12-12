@@ -1,0 +1,53 @@
+{
+  "morning": [
+    {
+      "name": "Red onion",
+      "local": "Pyaz",
+      "origin": "Shamli",
+      "note": "Red onions for home, kitchen, and trade.",
+      "image": "/images/onion.jpg",
+      "alt": "Three red onions held over a pile of red onions"
+    },
+    {
+      "name": "Garlic",
+      "local": "Lahsun",
+      "origin": "Shamli",
+      "note": "Whole bulbs, packed for the desk.",
+      "image": "/images/garlic.jpg",
+      "alt": "A pile of white garlic bulbs"
+    },
+    {
+      "name": "Ginger",
+      "local": "Adrak",
+      "origin": "Shamli",
+      "note": "Fresh ginger root.",
+      "image": "/images/ginger.jpg",
+      "alt": "A heap of fresh ginger roots"
+    },
+    {
+      "name": "Banana",
+      "local": "Kela",
+      "origin": "Shamli",
+      "note": "Hands of banana for the trade list.",
+      "image": "/images/banana.jpg",
+      "alt": "Green bananas growing on the plant"
+    },
+    {
+      "name": "Green chilli",
+      "local": "Hari mirch",
+      "origin": "Shamli",
+      "note": "Green chilli, sold fresh.",
+      "image": "/images/chilli.jpg",
+      "alt": "A pile of fresh green chillies"
+    },
+    {
+      "name": "Carrot",
+      "local": "Gajar",
+      "origin": "Shamli",
+      "note": "Carrots on the product list.",
+      "image": "/images/carrots.jpg",
+      "alt": "Orange carrots lying on their green tops"
+    }
+  ],
+  "stall": []
+}
