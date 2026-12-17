@@ -16,13 +16,14 @@ export default function Footer() {
         </div>
         <div>
           <p>House</p>
-          <a href="#morning">The product list</a>
-          <a href="#trust">Why it is trusted</a>
-          <a href="#day">Dawn to door</a>
+          <a href="/#morning">The product list</a>
+          <a href="/about">About us</a>
+          <a href="/#trust">The company</a>
+          <a href="/#day">From Shamli</a>
         </div>
         <div>
           <p>Desk</p>
-          <a href="#visit">Talk to us</a>
+          <a href="/#visit">Talk to us</a>
           {brand.phones.map((phone) => (
             <a key={phone.href} href={phone.href}>
               {phone.display}

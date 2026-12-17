@@ -10,7 +10,7 @@ export const brand = {
     { display: '94100 21546', href: 'tel:+919410021546' },
     { display: '89234 58999', href: 'tel:+918923458999' },
   ],
-  address: 'Kamboj Colony, Shamli-247776, Uttar Pradesh, India',
+  address: 'Near Shiv Mandir, Kamboj Colony, Shamli-247776, Uttar Pradesh, India',
   cities: 'Shamli, Global, ALL India ',
   instagram: 'vegexglobaltraders',
   instagramName: 'veg.export',
@@ -111,51 +111,31 @@ export const steps = [
     num: '04',
     title: 'Arrive',
     kicker: 'Before noon',
-    copy: 'Orders leave Shamli for homes, kitchens, and trade buyers across the route.',
+    copy: 'Orders leave Shamli for trade buyers across the route.',
     image: '/images/banana.jpg',
     alt: 'Green bananas growing on the plant',
   },
 ]
 
-export const boxes = [
-  {
-    name: 'Homes',
-    for: 'A morning crate for the kitchen',
-    intent: 'home',
-    image: '/images/carrots.jpg',
-    alt: 'Orange carrots lying on their green tops',
-    points: ['Cut the morning it leaves', 'Washed and bunched', 'Replaced if it is not fresh'],
-  },
-  {
-    name: 'Kitchens',
-    for: 'Restaurants that cook the same day',
-    intent: 'kitchen',
-    featured: true,
-    image: '/images/ginger.jpg',
-    alt: 'A heap of fresh ginger roots',
-    points: ['Standing morning crate', 'Farm and cut time on the card', 'Same-day replacement'],
-  },
-  {
-    name: 'Trade',
-    for: 'Buyers who need the standard held',
-    intent: 'trade',
-    image: '/images/onion.jpg',
-    alt: 'Red onions held in a hand',
-    points: ['The same cold hold', 'Named farms', 'Nothing stored overnight'],
-  },
-]
+export const trade = {
+  name: 'Large trade',
+  for: 'Bulk lots for traders and wholesale buyers. Onion is the major product, with garlic, ginger, banana, carrot, and green chilli on the same list.',
+  image: '/images/onion.jpg',
+  alt: 'Red onions held in a hand',
+  points: ['Wholesale and bulk orders', 'Domestic supply and export', 'Direct dealing from Shamli'],
+}
 
 export const notes = [
   {
-    quote: 'The spinach tastes like it was cut, not stored.',
-    by: 'Home kitchen',
+    quote: 'The lot arrived the way it was described. Grade and weight matched.',
+    by: 'Trade buyer',
   },
   {
-    quote: 'We stopped writing the menu until the crate was open.',
-    by: 'Restaurant kitchen',
+    quote: 'Onion leads the list. The other produce moves with the same order.',
+    by: 'Wholesale desk',
   },
   {
-    quote: 'Guests asked what changed. It was only the vegetables.',
+    quote: 'We buy in quantity. The desk talks volume, not a small crate.',
     by: 'Buying desk',
   },
 ]
@@ -166,14 +146,26 @@ export const manifestoLines = [
   ['vegetables.'],
   ['We', 'move', 'them'],
   ['from', 'soil', 'to'],
-  ['kitchen', 'while'],
+  ['market', 'while'],
   ['they', 'still'],
   ['remember', 'the', 'field.'],
 ]
 
 export const trust = [
-  'Cut the morning it ships',
-  'Held cold from the wash to the door',
-  'Farm name and cut time on every card',
-  'If it is tired, it does not leave',
+  {
+    title: 'Established on 2 December 2026',
+    copy: 'M/S VEGEX GLOBAL TRADERS, a proprietorship of Lakshay Bansal, started trading in Shamli on this date.',
+  },
+  {
+    title: 'GSTIN 09JLNPB8934H1ZI',
+    copy: 'Regular GST registration, issued on 1 December 2026. Trade name M/S VEGEX GLOBAL TRADERS.',
+  },
+  {
+    title: 'Udyam UDYAM-UP-44-0048753',
+    copy: 'Registered with the Ministry of MSME on 4 December 2026. Micro enterprise.',
+  },
+  {
+    title: 'Wholesale of fruits and vegetables',
+    copy: 'This is the activity named on the Udyam certificate.',
+  },
 ]

@@ -6,7 +6,7 @@
     <title>Vegex — Fresh Produce Import &amp; Export, Shamli</title>
     <meta
       name="description"
-      content="Vegex imports and exports red onion, garlic, ginger, banana, green chilli, and carrot from Kamboj Colony, Shamli, Uttar Pradesh. Wholesale and bulk orders."
+      content="Vegex imports and exports red onion, garlic, ginger, banana, green chilli, and carrot from Near Shiv Mandir, Kamboj Colony, Shamli, Uttar Pradesh. GSTIN 09JLNPB8934H1ZI. Wholesale and bulk orders."
     />
     <meta
       name="keywords"
@@ -60,7 +60,15 @@
             "@type": "WholesaleStore",
             "@id": "https://vegexglobal.com/#business",
             "name": "Vegex",
-            "alternateName": ["veg.export", "Vegexglobaltraders"],
+            "legalName": "M/S VEGEX GLOBAL TRADERS",
+            "foundingDate": "2026-12-02",
+            "taxID": "09JLNPB8934H1ZI",
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "Udyam",
+              "value": "UDYAM-UP-44-0048753"
+            },
+            "alternateName": ["veg.export", "Vegexglobaltraders", "VEGEX GLOBAL TRADERS"],
             "url": "https://vegexglobal.com/",
             "image": "https://vegexglobal.com/images/og.jpg",
             "logo": "https://vegexglobal.com/images/logo.jpg",
@@ -69,7 +77,7 @@
             "telephone": ["+919410021546", "+918923458999"],
             "address": {
               "@type": "PostalAddress",
-              "streetAddress": "Kamboj Colony",
+              "streetAddress": "Near Shiv Mandir, Kamboj Colony",
               "addressLocality": "Shamli",
               "postalCode": "247776",
               "addressRegion": "Uttar Pradesh",
@@ -109,6 +117,24 @@
       }
     </script>
 
+    <script>
+      if (location.pathname.replace(/\/$/, '') === '/about') {
+        document.title = 'About Us — VEGEX GLOBAL'
+        var description = document.querySelector('meta[name="description"]')
+        if (description) {
+          description.setAttribute(
+            'content',
+            'VEGEX GLOBAL is a proprietorship trading firm founded by Mr. Lakshay Bansal, supplying onion, garlic, ginger, banana, carrot and green chilli from Shamli.',
+          )
+        }
+        var canonical = document.querySelector('link[rel="canonical"]')
+        if (canonical) canonical.href = 'https://vegexglobal.com/about'
+        var ogUrl = document.querySelector('meta[property="og:url"]')
+        if (ogUrl) ogUrl.setAttribute('content', 'https://vegexglobal.com/about')
+        var ogTitle = document.querySelector('meta[property="og:title"]')
+        if (ogTitle) ogTitle.setAttribute('content', 'About Us — VEGEX GLOBAL')
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -122,7 +148,8 @@
       <h1>Vegex — Import and Export</h1>
       <p>
         Vegex imports and exports red onion, garlic, ginger, banana, green chilli, and
-        carrot from Kamboj Colony, Shamli-247776, Uttar Pradesh, India.
+        carrot from Near Shiv Mandir, Kamboj Colony, Shamli-247776, Uttar Pradesh, India.
+        GSTIN 09JLNPB8934H1ZI.
       </p>
       <p>
         Phone: 94100 21546, 89234 58999. Email: bansallakshay633@gmail.com,

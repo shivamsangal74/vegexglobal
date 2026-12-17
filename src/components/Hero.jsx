@@ -25,15 +25,15 @@ export default function Hero() {
           Fresh produce, <em>ready to move.</em>
         </h1>
         <p className="lede">
-          Red onion, garlic, ginger, banana, green chilli, and carrot. Vegex imports
-          and exports from Shamli, Uttar Pradesh. There is no price list on this page.
+          Red onion, garlic, ginger, banana, green chilli, and carrot. Vegex trades
+          in bulk from Shamli, Uttar Pradesh. There is no price list on this page.
         </p>
         <div className="hero-actions">
           <a className="btn" href="#morning">
             See this morning
           </a>
           <a className="btn btn-line" href="#trust">
-            Why it is trusted
+            The company
           </a>
         </div>
       </div>

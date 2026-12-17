@@ -14,8 +14,8 @@ export default function Morning() {
             {produce.length} products on the list.
           </h2>
           <p className="lede">
-            Red onion, garlic, ginger, banana, green chilli, and carrot. The same list
-            for homes, kitchens, and trade.
+            Red onion, garlic, ginger, banana, green chilli, and carrot. One list,
+            for large trade.
           </p>
           <ol className="morning-list">
             {produce.map((item, index) => (

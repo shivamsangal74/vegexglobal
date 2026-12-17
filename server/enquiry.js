@@ -1,8 +1,6 @@
 import nodemailer from 'nodemailer'
 
 const intents = {
-  home: 'Home crate',
-  kitchen: 'Kitchen crate',
   trade: 'Trade supply',
 }
 
@@ -60,11 +58,11 @@ export function enquiryApi(env) {
     const phone = String(payload.phone || '').trim()
     const area = String(payload.area || '').trim()
     const note = String(payload.note || '').trim()
-    const intent = intents[payload.intent] ? payload.intent : 'home'
+    const intent = 'trade'
     const digits = phone.replace(/\D/g, '')
 
     if (name.length < 2 || digits.length < 10 || area.length < 2) {
-      send(res, 400, { message: 'Name, phone, and neighbourhood are required.' })
+      send(res, 400, { message: 'Name, phone, and city are required.' })
       return
     }
     if (!user || !pass) {
@@ -83,7 +81,7 @@ export function enquiryApi(env) {
           `Need: ${intents[intent]}`,
           `Name: ${name}`,
           `Phone: ${phone}`,
-          `Neighbourhood: ${area}`,
+          `City: ${area}`,
           `Note: ${note || '—'}`,
         ].join('\n'),
       })

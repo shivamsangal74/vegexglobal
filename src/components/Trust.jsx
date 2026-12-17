@@ -5,13 +5,16 @@ export default function Trust() {
     <section className="trust" id="trust">
       <div className="wrap">
         <p className="kicker" data-rise>
-          Why a buyer trusts the crate
+          The company
         </p>
         <ol>
-          {trust.map((line, index) => (
-            <li key={line} data-rise>
+          {trust.map((item, index) => (
+            <li key={item.title} data-rise>
               <span>0{index + 1}</span>
-              <h2>{line}</h2>
+              <div>
+                <h2>{item.title}</h2>
+                <p>{item.copy}</p>
+              </div>
             </li>
           ))}
         </ol>

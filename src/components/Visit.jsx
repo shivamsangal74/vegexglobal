@@ -36,20 +36,10 @@ function InstagramEmbed({ url, handle }) {
 }
 
 export default function Visit() {
-  const [intent, setIntent] = useState('home')
   const [fields, setFields] = useState(empty)
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState(false)
   const [sending, setSending] = useState(false)
-
-  useEffect(() => {
-    const onIntent = (event) => {
-      setIntent(event.detail === 'kitchen' || event.detail === 'trade' ? event.detail : 'home')
-      setSent(false)
-    }
-    window.addEventListener('vegex-intent', onIntent)
-    return () => window.removeEventListener('vegex-intent', onIntent)
-  }, [])
 
   const update = (key) => (event) => {
     setFields((current) => ({ ...current, [key]: event.target.value }))
@@ -58,10 +48,10 @@ export default function Visit() {
   const submit = async (event) => {
     event.preventDefault()
     const next = {}
-    if (fields.name.trim().length < 2) next.name = 'Add the name for the crate card.'
+    if (fields.name.trim().length < 2) next.name = 'Add the name for the order.'
     const digits = fields.phone.replace(/\D/g, '')
-    if (digits.length < 10) next.phone = 'Add a phone number we can reach at dawn.'
-    if (fields.area.trim().length < 2) next.area = 'Tell us the neighbourhood.'
+    if (digits.length < 10) next.phone = 'Add a phone number we can reach.'
+    if (fields.area.trim().length < 2) next.area = 'Tell us the city.'
     setErrors(next)
     if (Object.keys(next).length) return
 
@@ -70,7 +60,7 @@ export default function Visit() {
       const response = await fetch('/api/enquiry', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...fields, intent }),
+        body: JSON.stringify({ ...fields, intent: 'trade' }),
       })
       const body = await response.json().catch(() => ({}))
       if (!response.ok) {
@@ -89,14 +79,13 @@ export default function Visit() {
     <section className="section visit" id="visit">
       <div className="visit-grid">
         <div>
-          <p className="kicker">The morning list</p>
+          <p className="kicker">The trade desk</p>
           <h2>
-            Ask for the <em>morning crate.</em>
+            Ask for a <em>trade supply.</em>
           </h2>
           <p className="lede">
-            Tell us the door and whether it is a home, a kitchen, or trade. We reply
-            from {brand.domain}. There is no price list here. The first conversation
-            is about what you need.
+            Tell us the city, the product, and the quantity. We reply from {brand.domain}.
+            There is no price list here. This desk is for large trade.
           </p>
           <ul className="visit-meta">
             <li>
@@ -153,11 +142,9 @@ export default function Visit() {
         {sent ? (
           <div className="visit-success" role="status">
             <p className="kicker">You’re on the list</p>
-            <h3>We’ll call before the next dawn run.</h3>
+            <h3>We’ll call from the desk.</h3>
             <p>
-              {fields.name.trim()}, we’ll confirm a{' '}
-              {intent === 'kitchen' ? 'kitchen crate' : intent === 'trade' ? 'trade supply' : 'home crate'}{' '}
-              for {fields.area.trim()}.
+              {fields.name.trim()}, we’ll confirm a trade supply for {fields.area.trim()}.
             </p>
             <button
               className="btn btn-line"
@@ -172,40 +159,6 @@ export default function Visit() {
           </div>
         ) : (
           <form className="visit-form" onSubmit={submit} noValidate>
-            <fieldset className="intent">
-              <legend>I need</legend>
-              <label className={intent === 'home' ? 'is-on' : ''}>
-                <input
-                  type="radio"
-                  name="intent"
-                  value="home"
-                  checked={intent === 'home'}
-                  onChange={() => setIntent('home')}
-                />
-                A home crate
-              </label>
-              <label className={intent === 'kitchen' ? 'is-on' : ''}>
-                <input
-                  type="radio"
-                  name="intent"
-                  value="kitchen"
-                  checked={intent === 'kitchen'}
-                  onChange={() => setIntent('kitchen')}
-                />
-                A kitchen
-              </label>
-              <label className={intent === 'trade' ? 'is-on' : ''}>
-                <input
-                  type="radio"
-                  name="intent"
-                  value="trade"
-                  checked={intent === 'trade'}
-                  onChange={() => setIntent('trade')}
-                />
-                Trade
-              </label>
-            </fieldset>
-
             <label>
               Name
               <input value={fields.name} onChange={update('name')} autoComplete="name" />
@@ -223,11 +176,11 @@ export default function Visit() {
               {errors.phone && <small>{errors.phone}</small>}
             </label>
             <label>
-              Neighbourhood
+              City
               <input
                 value={fields.area}
                 onChange={update('area')}
-                placeholder="Shamli, or the city you need"
+                placeholder="Shamli, or the market you supply"
               />
               {errors.area && <small>{errors.area}</small>}
             </label>
@@ -237,12 +190,12 @@ export default function Visit() {
                 value={fields.note}
                 onChange={update('note')}
                 rows={3}
-                placeholder="Household of four, or a 40-cover kitchen."
+                placeholder="Product, grade, and the quantity."
               />
             </label>
             {errors.form && <small>{errors.form}</small>}
             <button className="btn btn-paper" type="submit" disabled={sending}>
-              {sending ? 'Sending…' : 'Request the morning list'}
+              {sending ? 'Sending…' : 'Request a trade supply'}
             </button>
           </form>
         )}

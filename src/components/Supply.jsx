@@ -1,36 +1,30 @@
-import { boxes } from '../data'
+import { trade } from '../data'
 
 export default function Supply() {
-  const ask = (intent) => {
-    window.dispatchEvent(new CustomEvent('vegex-intent', { detail: intent }))
-  }
-
   return (
     <section className="supply" id="supply">
       <div className="wrap">
         <div className="day-head" data-rise>
-          <p className="kicker">Who we supply</p>
-          <h2>The same freshness, whoever opens the crate.</h2>
+          <p className="kicker">Trade</p>
+          <h2>Supply for large trade.</h2>
         </div>
-        <div className="supply-grid">
-          {boxes.map((box) => (
-            <article key={box.name} className="supply-card" data-rise>
-              <figure>
-                <img src={box.image} alt={box.alt} />
-              </figure>
-              <h3>{box.name}</h3>
-              <p>{box.for}</p>
-              <ul>
-                {box.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-              <a className="btn btn-line" href="#visit" onClick={() => ask(box.intent)}>
-                Talk to the desk
-              </a>
-            </article>
-          ))}
-        </div>
+        <article className="supply-trade" data-rise>
+          <figure>
+            <img src={trade.image} alt={trade.alt} />
+          </figure>
+          <div>
+            <h3>{trade.name}</h3>
+            <p>{trade.for}</p>
+            <ul>
+              {trade.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+            <a className="btn btn-line" href="#visit">
+              Talk to the desk
+            </a>
+          </div>
+        </article>
       </div>
     </section>
   )

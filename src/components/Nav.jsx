@@ -1,9 +1,13 @@
 import { useEffect, useRef } from 'react'
+const onHome = window.location.pathname.replace(/\/$/, '') === ''
+const to = (hash) => (onHome ? hash : `/${hash}`)
+
 const links = [
-  { href: '#morning', label: 'This morning' },
-  { href: '#trust', label: 'Trust' },
-  { href: '#day', label: 'The day' },
-  { href: '#supply', label: 'Supply' },
+  { href: to('#morning'), label: 'This morning' },
+  { href: to('#trust'), label: 'Company' },
+  { href: to('#day'), label: 'The day' },
+  { href: to('#supply'), label: 'Supply' },
+  { href: '/about', label: 'About us' },
 ]
 
 export default function Nav({ open, setOpen }) {
@@ -33,17 +37,17 @@ export default function Nav({ open, setOpen }) {
   return (
     <>
       <header className={`nav ${open ? 'is-open' : ''}`} ref={nav}>
-        <a className="logo" href="#top" onClick={close}>
+        <a className="logo" href={onHome ? '#top' : '/'} onClick={close}>
           <img src="/images/logo.jpg" alt="Vegex Import Export" />
         </a>
         <nav className="nav-links" aria-label="Primary">
           {links.map((link) => (
-            <a key={link.href} href={link.href}>
+            <a key={link.href} href={link.href} className={link.href === '/about' && !onHome ? 'is-on' : ''}>
               {link.label}
             </a>
           ))}
         </nav>
-        <a className="btn nav-cta" href="#visit">
+        <a className="btn nav-cta" href={to('#visit')}>
           Talk to us
         </a>
         <button
@@ -64,7 +68,7 @@ export default function Nav({ open, setOpen }) {
               {link.label}
             </a>
           ))}
-          <a href="#visit" onClick={close}>
+          <a href={to('#visit')} onClick={close}>
             Talk to us
           </a>
         </nav>
